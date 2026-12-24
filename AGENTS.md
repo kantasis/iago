@@ -9,7 +9,6 @@ Preserve unrelated changes.
 
 - Never push to master
 - Before editing, run `git fetch github`
-- Keep all your implementation under a branch named `{agent-name}/{branch-name}`.
 - If you are working on an issue, the branch name should be prepended with the issue number.
 - Write clear, readable code. Use descriptive names and straightforward logic.
 - Do one thing per line. Separate assignments, function calls with side
