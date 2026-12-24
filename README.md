@@ -1,6 +1,6 @@
 # Iago
 
-Spec-Kit test issue
+Spec-Kit test repo
 
 # TODO
 
