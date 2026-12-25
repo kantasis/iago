@@ -19,12 +19,11 @@ Preserve unrelated changes.
 ### Version Control:
 - Never push to `master` or `main`
 - Before editing, run `git fetch github`
-- If you are working on an issue, the branch name should be prepended with the issue number.
 - Never commit credentials in code. Use the `env.example` for placeholder keys.
 
 ### Python:
 - Do not use Python comprehensions. Use explicit loops for lists, sets and dictionaries.
-- Use 3 spaces for indentation
+- Follow PEP-8 conventions
 
 ### Testing:
 - Tests should run in a containerized environment not in the host
@@ -87,7 +86,8 @@ The feature directory should be under `.cain/{feature-name}` where all relevant 
 - Read the `specs.md` and `plan.md` file.
 - Write a test script for each requirement
 - Run the test and check it passes
-- If the test does not pass, go to step #3 and re-evaluate the plan
+- If any test does not pass, go to step #3 and re-evaluate the plan
+- Do not re-evaluate more than twice. If tests keep failing ask for a review by the user.
 - Check whether all the requirements are met
 
 ## Failure handling:
