@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Checkout canceled{% endblock %}
+{% block content %}
+<h1>Checkout not completed</h1>
+<p>{{ error or "You left checkout. No browser redirect alone changes payment status." }}</p>
+<a class="btn btn-primary" href="{{ url_for('main.account') }}">Return to account</a>
+{% endblock %}

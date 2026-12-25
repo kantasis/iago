@@ -1,0 +1,20 @@
+:root {
+  --iago-primary: #315d86;
+}
+
+body {
+  color: #24303a;
+}
+
+.navbar-brand,
+.btn-primary {
+  background-color: var(--iago-primary);
+}
+
+.btn-primary {
+  border-color: var(--iago-primary);
+}
+
+.table-responsive {
+  border-radius: 0.375rem;
+}

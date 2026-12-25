@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block content %}
+<h1>Account</h1>
+<p>Email: {{ current_user.email }}</p>
+<form method="post" action="{{ url_for('stripe.checkout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-success" type="submit">Start card checkout</button>
+</form>
+<h2 class="mt-4">Payments</h2>
+{% if payments %}
+  <div class="table-responsive">
+    <table class="table">
+      <thead><tr><th>Status</th><th>Amount</th><th>Created</th></tr></thead>
+      <tbody>
+      {% for payment in payments %}
+        <tr>
+          <td>
+            {% if payment.status == "succeeded" %}Succeeded
+            {% elif payment.status == "failed" %}Failed - retry in the open Checkout Session
+            {% elif payment.status == "canceled" %}Canceled
+            {% else %}Awaiting confirmation{% endif %}
+          </td>
+          <td>{{ payment.amount_minor / 100 }} {{ payment.currency|upper }}</td>
+          <td>{{ payment.created_at }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p>No payments yet.</p>
+{% endif %}
+{% endblock %}
