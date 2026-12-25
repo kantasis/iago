@@ -18,5 +18,23 @@ specify check
 
 # Init the project
 specify init . --integration codex --ignore-agent-tools
+
+```
+
+# Specify Usage:
+```bash
+# List integrated agents
+specify integration list
+
+# Add an agent
+specify integration install cline --force
+
+
+# Add an unsupported agent (generic integration)
+specify integration install generic --force \
+  --integration-options="--commands-dir .continue/skills --skills"
+
+# Change the default agent:
+specify integration use cline
 ```
 # References
